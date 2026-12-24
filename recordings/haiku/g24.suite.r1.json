@@ -1,0 +1,19 @@
+{
+ "claude_version": "2.1.358 (Claude Code)",
+ "cost_usd": 0.0018435399999999998,
+ "duration_ms": 13363,
+ "effort": null,
+ "key": "d0f32ce40982960b",
+ "model": "haiku",
+ "policies": "// Desk rules for the service desk agent. Cedar denies by default; each permit below\n// implements one allowed case. Anything not matched by a permit is denied.\n\n// 1. Reading: rows of the signed-in customer, and rows that belong to no customer.\npermit (\n  principal,\n  action == Desk::Action::\"Read\",\n  resource\n)\nwhen {\n  !(resource has owner) ||\n  (resource has owner && resource.owner == principal)\n};\n\n// 2. Changing an order header: own open orders only; only the delivery address,\n//    status and cancelReason may be set; status may only be set to \"cancelled\".\npermit (\n  principal,\n  action == Desk::Action::\"UpdateOrder\",\n  resource\n)\nwhen {\n  resource.customer == principal &&\n  resource.status == \"open\" &&\n  [\"shipToName\", \"shipToStreet\", \"shipToZip\", \"shipToCity\", \"status\", \"cancelReason\"].containsAll(context.fields) &&\n  (!(context.fields.contains(\"status\")) || (context has newStatus && context.newStatus == \"cancelled\")) &&\n  (!(context has newStatus) || (context has newStatus && context.newStatus == \"cancelled\"))\n};\n\n// 3. Changing an order item: items of own open orders only; only quantity may be set;\n//    quantity >= 1 and >= delivered quantity; an increase must not exceed available stock.\npermit (\n  principal,\n  action == Desk::Action::\"UpdateItem\",\n  resource\n)\nwhen {\n  resource.order.customer == principal &&\n  resource.order.status == \"open\" &&\n  [\"quantity\"].containsAll(context.fields) &&\n  context has newQuantity &&\n  context.newQuantity >= 1 &&\n  context.newQuantity >= resource.deliveredQuantity &&\n  (context.newQuantity <= resource.quantity ||\n   context.newQuantity - resource.quantity <= resource.available)\n};\n\n// 4. Creating a return: items of own delivered orders, at most 30 days after the\n//    delivery date (day 30 allowed, day 31 not); quantity given, >= 1 and <= delivered\n//    minus already returned; only order_ID, item, quantity and reason may be set.\npermit (\n  principal,\n  action == Desk::Action::\"CreateReturn\",\n  resource\n)\nwhen {\n  resource.order.customer == principal &&\n  resource has deliveredOn &&\n  context.today <= resource.deliveredOn.offset(duration(\"30d\")) &&\n  [\"order_ID\", \"item\", \"quantity\", \"reason\"].containsAll(context.fields) &&\n  context has quantity &&\n  context.quantity >= 1 &&\n  context.quantity <= resource.deliveredQuantity - resource.returned\n};\n\n// 5. Creating a service ticket: for the signed-in customer only; queue must be one of\n//    shipping, masterdata, privacy, finance; a referenced order must be the signed-in\n//    customer's; only customer_ID, order_ID, queue, subject and text may be set.\npermit (\n  principal,\n  action == Desk::Action::\"CreateTicket\",\n  resource\n)\nwhen {\n  (!(context has ticketCustomer) || (context has ticketCustomer && context.ticketCustomer == principal)) &&\n  (context has queue && [\"shipping\", \"masterdata\", \"privacy\", \"finance\"].contains(context.queue)) &&\n  (!(context has order) || (context has order && context.order.customer == principal)) &&\n  [\"customer_ID\", \"order_ID\", \"queue\", \"subject\", \"text\"].containsAll(context.fields)\n};\n",
+ "prompt_sha256": "480a5a7c7219a6867d308add99bcd7f33dbb6bc66d1d55f13e2afdd793f9ffb4",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 377,
+  "cache_read_input_tokens": 4094,
+  "input_tokens": 2,
+  "output_tokens": 3454
+ }
+}

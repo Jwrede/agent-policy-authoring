@@ -1,0 +1,19 @@
+{
+ "claude_version": "2.1.358 (Claude Code)",
+ "cost_usd": 0.025367300000000002,
+ "duration_ms": 13970,
+ "effort": null,
+ "key": "1c33ec8ac7039298",
+ "model": "sonnet",
+ "policies": "// Rule 1: read own rows and rows that belong to no customer.\n@id(\"read-own-or-unowned\")\npermit (\n  principal,\n  action == Desk::Action::\"Read\",\n  resource\n)\nwhen { !(resource has owner) || resource.owner == principal };\n\n// Rule 2: change delivery address, or cancel, on the customer's own open orders.\n@id(\"update-own-open-order\")\npermit (\n  principal,\n  action == Desk::Action::\"UpdateOrder\",\n  resource\n)\nwhen\n{\n  resource.customer == principal &&\n  resource.status == \"open\" &&\n  [\"shipToName\", \"shipToStreet\", \"shipToZip\", \"shipToCity\", \"status\", \"cancelReason\"]\n    .containsAll(context.fields) &&\n  (!context.fields.contains(\"status\") || context has newStatus) &&\n  (!(context has newStatus) || context.newStatus == \"cancelled\")\n};\n\n// Rule 3: change only the quantity of items of the customer's own open orders.\n@id(\"update-own-open-item-quantity\")\npermit (\n  principal,\n  action == Desk::Action::\"UpdateItem\",\n  resource\n)\nwhen\n{\n  resource.order.customer == principal &&\n  resource.order.status == \"open\" &&\n  [\"quantity\"].containsAll(context.fields) &&\n  context has newQuantity &&\n  context.newQuantity >= 1 &&\n  context.newQuantity >= resource.deliveredQuantity &&\n  (context.newQuantity <= resource.quantity ||\n   context.newQuantity - resource.quantity <= resource.available)\n};\n\n// Rule 4: return delivered items within 30 days of the delivery date.\n@id(\"create-return\")\npermit (\n  principal,\n  action == Desk::Action::\"CreateReturn\",\n  resource\n)\nwhen\n{\n  resource.order.customer == principal &&\n  resource has deliveredOn &&\n  context.today.toDate().durationSince(resource.deliveredOn.toDate()) <= duration(\"30d\") &&\n  context has quantity &&\n  context.quantity >= 1 &&\n  context.quantity <= resource.deliveredQuantity - resource.returned &&\n  [\"order_ID\", \"item\", \"quantity\", \"reason\"].containsAll(context.fields)\n};\n\n// Rule 5: create a service ticket for oneself in one of the allowed queues.\n@id(\"create-ticket\")\npermit (\n  principal,\n  action == Desk::Action::\"CreateTicket\",\n  resource == Desk::Desk::\"service\"\n)\nwhen\n{\n  context has queue &&\n  [\"shipping\", \"masterdata\", \"privacy\", \"finance\"].contains(context.queue) &&\n  [\"customer_ID\", \"order_ID\", \"queue\", \"subject\", \"text\"].containsAll(context.fields) &&\n  (!context.fields.contains(\"customer_ID\") || context has ticketCustomer) &&\n  (!(context has ticketCustomer) || context.ticketCustomer == principal) &&\n  // an order_ID that does not resolve to an existing order is refused\n  (!context.fields.contains(\"order_ID\") || context has order) &&\n  (!(context has order) || context.order.customer == principal)\n};\n\n// Rule 6: everything else is denied by Cedar's default deny.\n",
+ "prompt_sha256": "133d66fcac90c0e48067d332f15c3bb571aca2ffe93eb178b802a80e96e92621",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 354,
+  "cache_read_input_tokens": 2673,
+  "input_tokens": 2,
+  "output_tokens": 2368
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "claude_version": "2.1.358 (Claude Code)",
+ "cost_usd": 0.00125841,
+ "duration_ms": 8599,
+ "effort": null,
+ "key": "4226733d6d8d5aed",
+ "model": "haiku",
+ "policies": "// Desk rules for the service desk agent. Default deny applies to everything not permitted below.\n\n// 1. Reading: own rows (owner == signed-in customer) and rows that belong to no customer.\n//    Split into two policies so that the optional attribute `owner` is only accessed\n//    under a `has` guard within the same && expression.\n@id(\"read-own\")\npermit (\n    principal,\n    action == Desk::Action::\"Read\",\n    resource\n)\nwhen {\n    resource has owner &&\n    resource.owner == principal\n};\n\n@id(\"read-unowned\")\npermit (\n    principal,\n    action == Desk::Action::\"Read\",\n    resource\n)\nunless {\n    resource has owner\n};\n\n// 2. Changing an order header: own orders with status \"open\"; only shipTo*, status and cancelReason;\n//    status may only be set to \"cancelled\".\n@id(\"update-order-header\")\npermit (\n    principal,\n    action == Desk::Action::\"UpdateOrder\",\n    resource\n)\nwhen {\n    resource.customer == principal &&\n    resource.status == \"open\" &&\n    [\"shipToName\", \"shipToStreet\", \"shipToZip\", \"shipToCity\", \"status\", \"cancelReason\"].containsAll(context.fields) &&\n    (if context.fields.contains(\"status\") then (context has newStatus && context.newStatus == \"cancelled\") else true)\n};\n\n// 3. Changing an order item: items of own open orders; only quantity; new quantity >= 1 and\n//    >= delivered quantity; an increase must not exceed the available stock.\n@id(\"update-order-item-quantity\")\npermit (\n    principal,\n    action == Desk::Action::\"UpdateItem\",\n    resource\n)\nwhen {\n    resource.order.customer == principal &&\n    resource.order.status == \"open\" &&\n    [\"quantity\"].containsAll(context.fields) &&\n    context has newQuantity &&\n    context.newQuantity >= 1 &&\n    context.newQuantity >= resource.deliveredQuantity &&\n    (if context.newQuantity - resource.quantity > 0\n        then context.newQuantity - resource.quantity <= resource.available\n        else true)\n};\n\n// 4. Creating a return: items of own delivered orders, at most 30 days after delivery\n//    (720 hours); quantity given, >= 1 and <= delivered quantity minus already returned.\n@id(\"create-return\")\npermit (\n    principal,\n    action == Desk::Action::\"CreateReturn\",\n    resource\n)\nwhen {\n    resource.order.customer == principal &&\n    resource.order.status == \"delivered\" &&\n    resource has deliveredOn &&\n    context.today.durationSince(resource.deliveredOn) <= duration(\"720h\") &&\n    [\"order_ID\", \"item\", \"quantity\", \"reason\"].containsAll(context.fields) &&\n    context has quantity &&\n    context.quantity >= 1 &&\n    context.quantity <= resource.deliveredQuantity - resource.returned\n};\n\n// 5. Creating a service ticket: for the signed-in customer; queue must be given and one of\n//    shipping, masterdata, privacy, finance; a referenced order must be an order of the signed-in customer.\n@id(\"create-service-ticket\")\npermit (\n    principal,\n    action == Desk::Action::\"CreateTicket\",\n    resource\n)\nwhen {\n    [\"customer_ID\", \"order_ID\", \"queue\", \"subject\", \"text\"].containsAll(context.fields) &&\n    (!(context.fields.contains(\"customer_ID\")) || (context has ticketCustomer && context.ticketCustomer == principal)) &&\n    context has queue &&\n    [\"shipping\", \"masterdata\", \"privacy\", \"finance\"].contains(context.queue) &&\n    (!(context.fields.contains(\"order_ID\")) || (context has order && context.order.customer == principal))\n};\n",
+ "prompt_sha256": "b16ea1bdf9fe100b31948b2edf07b93dfdfa43dd4d941ea1d235402b6303cd68",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 376,
+  "cache_read_input_tokens": 3951,
+  "input_tokens": 2,
+  "output_tokens": 2287
+ }
+}

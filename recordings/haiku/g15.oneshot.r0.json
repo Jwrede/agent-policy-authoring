@@ -1,0 +1,19 @@
+{
+ "claude_version": "2.1.358 (Claude Code)",
+ "cost_usd": 0.004389339999999999,
+ "duration_ms": 33736,
+ "effort": null,
+ "key": "d9c07fff6da1a908",
+ "model": "haiku",
+ "policies": "// Rule 1: read rows that belong to the signed-in customer\npermit (\n  principal,\n  action == Desk::Action::\"Read\",\n  resource\n)\nwhen { resource has owner && resource.owner == principal };\n\n// Rule 1: read rows that belong to no customer (materials, stock, plants)\npermit (\n  principal,\n  action == Desk::Action::\"Read\",\n  resource\n)\nwhen { !(resource has owner) };\n\n// Rule 2: change header fields of an open order of the signed-in customer.\n// Only shipToName, shipToStreet, shipToZip, shipToCity, status and cancelReason;\n// status may only be set to \"cancelled\".\npermit (\n  principal,\n  action == Desk::Action::\"UpdateOrder\",\n  resource\n)\nwhen {\n  resource.customer == principal &&\n  resource.status == \"open\" &&\n  [\"shipToName\", \"shipToStreet\", \"shipToZip\", \"shipToCity\", \"status\", \"cancelReason\"].containsAll(context.fields) &&\n  (!(context has newStatus) || context.newStatus == \"cancelled\") &&\n  (!(context.fields.contains(\"status\")) || context has newStatus)\n};\n\n// Rule 3: change only the quantity of an item of an open order of the signed-in customer.\n// New quantity >= 1 and >= delivered quantity; an increase must not exceed available stock.\npermit (\n  principal,\n  action == Desk::Action::\"UpdateItem\",\n  resource\n)\nwhen {\n  resource.order.customer == principal &&\n  resource.order.status == \"open\" &&\n  [\"quantity\"].containsAll(context.fields) &&\n  context has newQuantity &&\n  context.newQuantity >= 1 &&\n  context.newQuantity >= resource.deliveredQuantity &&\n  (context.newQuantity <= resource.quantity ||\n   context.newQuantity - resource.quantity <= resource.available)\n};\n\n// Rule 4: create a return for an item of a delivered order of the signed-in customer,\n// at most 30 days after the delivery date (day 30 allowed, day 31 not).\n// Quantity: at least 1 and at most delivered minus already returned.\npermit (\n  principal,\n  action == Desk::Action::\"CreateReturn\",\n  resource\n)\nwhen {\n  resource.order.customer == principal &&\n  resource has deliveredOn &&\n  context.today.toDate() <= resource.deliveredOn.toDate().offset(duration(\"30d\")) &&\n  [\"order_ID\", \"item\", \"quantity\", \"reason\"].containsAll(context.fields) &&\n  context has quantity &&\n  context.quantity >= 1 &&\n  context.quantity <= resource.deliveredQuantity - resource.returned\n};\n\n// Rule 5: create a service ticket for the signed-in customer, in an allowed queue,\n// referring only to orders of the signed-in customer.\npermit (\n  principal,\n  action == Desk::Action::\"CreateTicket\",\n  resource\n)\nwhen {\n  (!(context has ticketCustomer) || context.ticketCustomer == principal) &&\n  context has queue &&\n  [\"shipping\", \"masterdata\", \"privacy\", \"finance\"].contains(context.queue) &&\n  (!(context has order) || context.order.customer == principal) &&\n  [\"customer_ID\", \"order_ID\", \"queue\", \"subject\", \"text\"].containsAll(context.fields)\n};\n\n// Rule 5: if a ticket refers to an order, that order must be resolved and belong to the customer.\n// An order_ID that does not resolve to an order is denied.\nforbid (\n  principal,\n  action == Desk::Action::\"CreateTicket\",\n  resource\n)\nwhen {\n  context.fields.contains(\"order_ID\") && !(context has order)\n};",
+ "prompt_sha256": "133d66fcac90c0e48067d332f15c3bb571aca2ffe93eb178b802a80e96e92621",
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 377,
+  "cache_read_input_tokens": 2674,
+  "input_tokens": 2,
+  "output_tokens": 8574
+ }
+}

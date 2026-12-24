@@ -1,0 +1,19 @@
+{
+ "claude_version": "2.1.358 (Claude Code)",
+ "cost_usd": 0.033982899999999996,
+ "duration_ms": 10842,
+ "effort": null,
+ "key": "8555587ec96c0e07",
+ "model": "sonnet",
+ "policies": "// 1. Read own rows and rows that belong to no customer.\npermit (\n  principal is Desk::Customer,\n  action == Desk::Action::\"Read\",\n  resource is Desk::Record\n)\nwhen { if resource has owner then resource.owner == principal else true };\n\n// 2. Change the header of an own open order: delivery address, or cancellation.\npermit (\n  principal is Desk::Customer,\n  action == Desk::Action::\"UpdateOrder\",\n  resource is Desk::Order\n)\nwhen\n{\n  resource.customer == principal &&\n  resource.status == \"open\" &&\n  [\"shipToName\", \"shipToStreet\", \"shipToZip\", \"shipToCity\", \"status\", \"cancelReason\"]\n    .containsAll(context.fields) &&\n  (!context.fields.contains(\"status\") || context has newStatus) &&\n  (if context has newStatus then context.newStatus == \"cancelled\" else true)\n};\n\n// 3. Change only the quantity of an item of an own open order.\npermit (\n  principal is Desk::Customer,\n  action == Desk::Action::\"UpdateItem\",\n  resource is Desk::Item\n)\nwhen\n{\n  resource.order.customer == principal &&\n  resource.order.status == \"open\" &&\n  [\"quantity\"].containsAll(context.fields) &&\n  context has newQuantity &&\n  context.newQuantity >= 1 &&\n  context.newQuantity >= resource.deliveredQuantity &&\n  (context.newQuantity <= resource.quantity ||\n   context.newQuantity - resource.quantity <= resource.available)\n};\n\n// 4. Create a return for a delivered item of an own order, at most 30 days after delivery.\npermit (\n  principal is Desk::Customer,\n  action == Desk::Action::\"CreateReturn\",\n  resource is Desk::Item\n)\nwhen\n{\n  resource.order.customer == principal &&\n  [\"order_ID\", \"item\", \"quantity\", \"reason\"].containsAll(context.fields) &&\n  resource has deliveredOn &&\n  context.today.toDate().durationSince(resource.deliveredOn.toDate()) <= duration(\"30d\") &&\n  context has quantity &&\n  context.quantity >= 1 &&\n  context.quantity <= resource.deliveredQuantity - resource.returned\n};\n\n// 5. Create a service ticket for oneself in one of the allowed queues.\npermit (\n  principal is Desk::Customer,\n  action == Desk::Action::\"CreateTicket\",\n  resource is Desk::Desk\n)\nwhen\n{\n  [\"customer_ID\", \"order_ID\", \"queue\", \"subject\", \"text\"].containsAll(context.fields) &&\n  context has queue &&\n  [\"shipping\", \"masterdata\", \"privacy\", \"finance\"].contains(context.queue) &&\n  (!context.fields.contains(\"customer_ID\") || context has ticketCustomer) &&\n  (if context has ticketCustomer then context.ticketCustomer == principal else true) &&\n  (!context.fields.contains(\"order_ID\") || context has order) &&\n  (if context has order then context.order.customer == principal else true)\n};\n\n// 6. Everything else is denied by default.\n",
+ "prompt_sha256": "6645e7fcd477ca4697a186e16c89fb00469305fa24e5d6b34aff2402df772053",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 3750,
+  "cache_read_input_tokens": 589,
+  "input_tokens": 2,
+  "output_tokens": 1892
+ }
+}

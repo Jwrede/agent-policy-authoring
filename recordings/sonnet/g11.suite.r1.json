@@ -1,0 +1,19 @@
+{
+ "claude_version": "2.1.358 (Claude Code)",
+ "cost_usd": 0.0315929,
+ "duration_ms": 9347,
+ "effort": null,
+ "key": "3b3f83c1e8a6ab94",
+ "model": "sonnet",
+ "policies": "// 1. Reading: own rows and rows that belong to no customer.\npermit (\n  principal,\n  action == Desk::Action::\"Read\",\n  resource\n)\nwhen { if resource has owner then resource.owner == principal else true };\n\n// 2. Order header: own open orders; delivery address, cancel reason, and status (only to \"cancelled\").\npermit (\n  principal,\n  action == Desk::Action::\"UpdateOrder\",\n  resource\n)\nwhen {\n  resource.customer == principal &&\n  resource.status == \"open\" &&\n  [\"shipToName\", \"shipToStreet\", \"shipToZip\", \"shipToCity\", \"status\", \"cancelReason\"].containsAll(context.fields) &&\n  // A call that sets status must provide the new value, and it must be \"cancelled\".\n  (if context has newStatus\n   then context.newStatus == \"cancelled\"\n   else !context.fields.contains(\"status\"))\n};\n\n// 3. Order item: own open orders; only the quantity.\npermit (\n  principal,\n  action == Desk::Action::\"UpdateItem\",\n  resource\n)\nwhen {\n  resource.order.customer == principal &&\n  resource.order.status == \"open\" &&\n  [\"quantity\"].containsAll(context.fields) &&\n  context has newQuantity &&\n  context.newQuantity >= 1 &&\n  context.newQuantity >= resource.deliveredQuantity &&\n  // Only an increase is limited by the available stock.\n  (context.newQuantity <= resource.quantity ||\n   context.newQuantity - resource.quantity <= resource.available)\n};\n\n// 4. Returns: own delivered items, within 30 days of delivery, up to the quantity not yet returned.\npermit (\n  principal,\n  action == Desk::Action::\"CreateReturn\",\n  resource\n)\nwhen {\n  resource.order.customer == principal &&\n  resource has deliveredOn &&\n  context.today <= resource.deliveredOn.offset(duration(\"30d\")) &&\n  context has quantity &&\n  context.quantity >= 1 &&\n  context.quantity <= resource.deliveredQuantity - resource.returned &&\n  [\"order_ID\", \"item\", \"quantity\", \"reason\"].containsAll(context.fields)\n};\n\n// 5. Service tickets: for the signed-in customer, in an allowed queue, about own orders only.\npermit (\n  principal,\n  action == Desk::Action::\"CreateTicket\",\n  resource == Desk::Desk::\"service\"\n)\nwhen {\n  [\"customer_ID\", \"order_ID\", \"queue\", \"subject\", \"text\"].containsAll(context.fields) &&\n  context has queue &&\n  [\"shipping\", \"masterdata\", \"privacy\", \"finance\"].contains(context.queue) &&\n  // A customer_ID or order_ID that is set must have been resolved and must be the customer's own.\n  (if context has ticketCustomer\n   then context.ticketCustomer == principal\n   else !context.fields.contains(\"customer_ID\")) &&\n  (if context has order\n   then context.order.customer == principal\n   else !context.fields.contains(\"order_ID\"))\n};\n",
+ "prompt_sha256": "0c33962d18e0bf2908f62064ac5d797c7efbfb0255add16cb2a333608452673a",
+ "resolved_models": [
+  "claude-sonnet-5-6"
+ ],
+ "usage": {
+  "cache_creation_input_tokens": 3745,
+  "cache_read_input_tokens": 589,
+  "input_tokens": 2,
+  "output_tokens": 1655
+ }
+}

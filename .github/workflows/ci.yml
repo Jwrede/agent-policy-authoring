@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 3"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: CAP ERP service (npm ci)
+        working-directory: cap
+        run: npm ci --no-audit --no-fund
+      - run: pip install -e .[dev]
+      - name: tests (Cedar policies, suite, enforcement point against CAP)
+        run: APA_REQUIRE_CAP=1 pytest -v
+      - name: replay of the 432 recorded agent runs against fresh CAP services reproduces traffic/
+        run: |
+          apa traffic --out /tmp/traffic --workers 4
+          cmp traffic/requests.jsonl /tmp/traffic/requests.jsonl
+          cmp traffic/summary.json /tmp/traffic/summary.json
+      - name: gate and traffic check of all recorded policies reproduce results/ (no LLM)
+        run: |
+          apa measure --out /tmp/results
+          diff -ru results /tmp/results
+      - name: README tables match the results
+        run: python scripts/check_readme.py
+      - name: example (one recorded run through the Cedar enforcement point against CAP)
+        run: apa example

@@ -1,0 +1,14 @@
+{
+ "agree": 1150,
+ "calls": 1171,
+ "cedar_requests": 1278,
+ "disagree": [],
+ "policy_checked_calls": 1150,
+ "prechecks": 0,
+ "read_rows": 945,
+ "rows_withheld_cedar": 45,
+ "rows_withheld_opa": 45,
+ "write_calls": 333,
+ "write_denied_cedar": 127,
+ "write_denied_opa": 127
+}

@@ -1,0 +1,21 @@
+ID;description;unit;materialGroup;listPrice;weightKg
+M-2001;Gas-Brennwerttherme 24 kW;ST;Wärmeerzeuger;1890.00;38.0
+M-2002;Wärmepumpe Luft/Wasser 9 kW;ST;Wärmeerzeuger;7450.00;112.0
+M-2003;Pufferspeicher 300 l;ST;Speicher;980.00;64.0
+M-2004;Umwälzpumpe UP 25-60;ST;Pumpen;189.00;2.4
+M-2005;Hocheffizienzpumpe 25-80;ST;Pumpen;312.00;3.1
+M-2006;Heizkörper Typ 22 600x1000;ST;Heizflächen;164.00;28.0
+M-2007;Thermostatventil DN15;ST;Armaturen;49.90;0.4
+M-2008;Kugelhahn 1 Zoll;ST;Armaturen;18.50;0.6
+M-2009;Pressfitting 22 mm Bogen;ST;Rohrsysteme;4.20;0.1
+M-2010;Kupferrohr 22x1 mm 5 m;ST;Rohrsysteme;61.00;3.0
+M-2011;Ausdehnungsgefäß 35 l;ST;Speicher;79.00;6.5
+M-2012;Sicherheitsgruppe 6 bar;ST;Armaturen;58.00;1.2
+M-2013;Fußbodenheizung Verteiler 8 Kreise;ST;Heizflächen;420.00;7.8
+M-2014;Raumthermostat funkgesteuert;ST;Regelung;129.00;0.3
+M-2015;Abgasrohr DN80 1 m;ST;Abgas;36.00;1.9
+M-2016;Solarkollektor 2,5 m2;ST;Solar;690.00;41.0
+M-2017;Enthärtungsanlage 20 l;ST;Wasseraufbereitung;1150.00;24.0
+M-2018;Wandhängendes WC Set;ST;Sanitär;289.00;21.0
+M-2019;Waschtischarmatur Chrom;ST;Sanitär;119.00;1.5
+M-2020;Duschrinne 80 cm;ST;Sanitär;245.00;4.0

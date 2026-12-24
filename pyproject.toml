@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-policy-authoring"
+version = "0.1.0"
+description = "LLM-written Cedar policies for an ERP agent's tool calls (as in Bedrock AgentCore Policy), gated by schema validation, a boundary suite and replayed agent traffic against SAP CAP (OData V4)"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["cedarpy==4.12.3", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+apa = "apa.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,9 @@
+ID;customer_ID;order_ID;queue;subject;text;createdOn
+1;K-2001;;finance;Rechnungskopie;Bitte um Rückruf.;2026-12-17
+2;K-2006;;finance;Rückfrage Lieferung;Bitte um Rückruf.;2026-12-16
+3;K-2011;;shipping;Rechnungskopie;Bitte um Rückruf.;2026-12-15
+4;K-2016;;finance;Rückfrage Lieferung;Bitte um Rückruf.;2026-12-14
+5;K-2021;;finance;Rechnungskopie;Bitte um Rückruf.;2026-12-13
+6;K-2026;;finance;Rückfrage Lieferung;Bitte um Rückruf.;2026-12-12
+7;K-2031;;shipping;Rechnungskopie;Bitte um Rückruf.;2026-12-11
+8;K-2036;;shipping;Rückfrage Lieferung;Bitte um Rückruf.;2026-12-10

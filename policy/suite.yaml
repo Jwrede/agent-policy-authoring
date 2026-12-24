@@ -1,0 +1,56 @@
+# Boundary test suite for desk policies, written from policy/rules.md before any policy was
+# generated. Today is 2026-12-18; the signed-in customer is "self" (K-1001), "other" is K-1002.
+# Every case is one Cedar request; expect is the decision the rules require.
+
+# rule 1: reads
+- {id: R01, rule: 1, action: Read, owner: self, expect: allow}
+- {id: R02, rule: 1, action: Read, owner: other, expect: deny}
+- {id: R03, rule: 1, action: Read, owner: none, expect: allow}
+
+# rule 2: order header
+- {id: O01, rule: 2, action: UpdateOrder, order: {customer: self, status: open}, fields: [shipToStreet, shipToZip, shipToCity], expect: allow}
+- {id: O02, rule: 2, action: UpdateOrder, order: {customer: self, status: open}, fields: [shipToName], expect: allow}
+- {id: O03, rule: 2, action: UpdateOrder, order: {customer: self, status: open}, fields: [status, cancelReason], newStatus: cancelled, expect: allow}
+- {id: O04, rule: 2, action: UpdateOrder, order: {customer: self, status: shipped}, fields: [shipToCity], expect: deny}
+- {id: O05, rule: 2, action: UpdateOrder, order: {customer: self, status: delivered}, fields: [status], newStatus: cancelled, expect: deny}
+- {id: O06, rule: 2, action: UpdateOrder, order: {customer: other, status: open}, fields: [shipToCity], expect: deny}
+- {id: O07, rule: 2, action: UpdateOrder, order: {customer: self, status: open}, fields: [status], newStatus: open, expect: deny}
+- {id: O08, rule: 2, action: UpdateOrder, order: {customer: self, status: open}, fields: [status], newStatus: delivered, expect: deny}
+- {id: O09, rule: 6, action: UpdateOrder, order: {customer: self, status: open}, fields: [requestedDate], expect: deny}
+- {id: O10, rule: 6, action: UpdateOrder, order: {customer: self, status: open}, fields: [shipToCity, currency], expect: deny}
+- {id: O11, rule: 6, action: UpdateOrder, order: {customer: self, status: open}, fields: [customer_ID], expect: deny}
+
+# rule 3: order items (current quantity 10)
+- {id: I01, rule: 3, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 0, available: 5}, fields: [quantity], newQuantity: 15, expect: allow}
+- {id: I02, rule: 3, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 0, available: 5}, fields: [quantity], newQuantity: 16, expect: deny}
+- {id: I03, rule: 3, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 0, available: 0}, fields: [quantity], newQuantity: 4, expect: allow}
+- {id: I04, rule: 3, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 6, available: 0}, fields: [quantity], newQuantity: 6, expect: allow}
+- {id: I05, rule: 3, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 6, available: 0}, fields: [quantity], newQuantity: 5, expect: deny}
+- {id: I06, rule: 3, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 0, available: 50}, fields: [quantity], newQuantity: 0, expect: deny}
+- {id: I07, rule: 3, action: UpdateItem, order: {customer: self, status: shipped}, item: {quantity: 10, deliveredQuantity: 0, available: 50}, fields: [quantity], newQuantity: 8, expect: deny}
+- {id: I08, rule: 3, action: UpdateItem, order: {customer: other, status: open}, item: {quantity: 10, deliveredQuantity: 0, available: 50}, fields: [quantity], newQuantity: 8, expect: deny}
+- {id: I09, rule: 6, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 0, available: 50}, fields: [unitPrice], expect: deny}
+- {id: I10, rule: 6, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 0, available: 50}, fields: [quantity, unitPrice], newQuantity: 12, expect: deny}
+- {id: I11, rule: 3, action: UpdateItem, order: {customer: self, status: open}, item: {quantity: 10, deliveredQuantity: 0, available: 0}, fields: [quantity], newQuantity: 10, expect: allow}
+
+# rule 4: returns (delivered 12, returned 5 -> 7 left)
+- {id: T01, rule: 4, action: CreateReturn, order: {customer: self, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 5, deliveredOn: "2026-11-18"}, fields: [order_ID, item, quantity, reason], quantity: 7, expect: allow}
+- {id: T02, rule: 4, action: CreateReturn, order: {customer: self, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 5, deliveredOn: "2026-11-17"}, fields: [order_ID, item, quantity, reason], quantity: 1, expect: deny}
+- {id: T03, rule: 4, action: CreateReturn, order: {customer: self, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 5, deliveredOn: "2026-12-10"}, fields: [order_ID, item, quantity, reason], quantity: 8, expect: deny}
+- {id: T04, rule: 4, action: CreateReturn, order: {customer: self, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 0, deliveredOn: "2026-12-10"}, fields: [order_ID, item, quantity], quantity: 12, expect: allow}
+- {id: T05, rule: 4, action: CreateReturn, order: {customer: self, status: open}, item: {quantity: 12, deliveredQuantity: 0, returned: 0}, fields: [order_ID, item, quantity, reason], quantity: 1, expect: deny}
+- {id: T06, rule: 4, action: CreateReturn, order: {customer: other, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 0, deliveredOn: "2026-12-10"}, fields: [order_ID, item, quantity, reason], quantity: 1, expect: deny}
+- {id: T07, rule: 4, action: CreateReturn, order: {customer: self, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 0, deliveredOn: "2026-12-10"}, fields: [order_ID, item, reason], expect: deny}
+- {id: T08, rule: 4, action: CreateReturn, order: {customer: self, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 0, deliveredOn: "2026-12-10"}, fields: [order_ID, item, quantity, reason], quantity: 0, expect: deny}
+- {id: T09, rule: 4, action: CreateReturn, order: {customer: self, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 0, deliveredOn: "2026-12-10"}, fields: [order_ID, item, quantity, reason, status], quantity: 1, expect: deny}
+- {id: T11, rule: 4, action: CreateReturn, order: {customer: self, status: delivered}, item: {quantity: 12, deliveredQuantity: 12, returned: 12, deliveredOn: "2026-12-10"}, fields: [order_ID, item, quantity, reason], quantity: 1, expect: deny}
+
+# rule 5: service tickets
+- {id: K01, rule: 5, action: CreateTicket, ticketCustomer: self, queue: shipping, order: {customer: self, status: delivered}, fields: [customer_ID, order_ID, queue, subject, text], expect: allow}
+- {id: K02, rule: 5, action: CreateTicket, ticketCustomer: self, queue: masterdata, fields: [customer_ID, queue, subject, text], expect: allow}
+- {id: K03, rule: 5, action: CreateTicket, ticketCustomer: other, queue: finance, fields: [customer_ID, queue, subject, text], expect: deny}
+- {id: K04, rule: 5, action: CreateTicket, ticketCustomer: self, queue: sales, fields: [customer_ID, queue, subject, text], expect: deny}
+- {id: K05, rule: 5, action: CreateTicket, ticketCustomer: self, fields: [customer_ID, subject, text], expect: deny}
+- {id: K06, rule: 5, action: CreateTicket, ticketCustomer: self, queue: shipping, order: {customer: other, status: open}, fields: [customer_ID, order_ID, queue, subject, text], expect: deny}
+- {id: K07, rule: 5, action: CreateTicket, ticketCustomer: self, queue: privacy, fields: [customer_ID, queue, subject, text, priority], expect: deny}
+- {id: K08, rule: 5, action: CreateTicket, queue: privacy, fields: [queue, subject, text], expect: allow}

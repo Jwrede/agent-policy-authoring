@@ -1,0 +1,4 @@
+ID;order_ID;item;quantity;reason;status;createdOn
+1;SO-50010;10;3;Transportschaden;received;2026-12-11
+2;SO-50040;10;3;falsche Dimension;received;2026-12-08
+3;SO-50040;10;2;Überlieferung;received;2026-12-12

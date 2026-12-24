@@ -1,0 +1,97 @@
+ID;name;street;zip;city;country;email;phone;creditLimit;blocked;paymentTerms
+K-1001;Heizungsbau Brandt GmbH;Stresemannstraße 140;22769;Hamburg;DE;info@brandt-1001.example;+49 40 100100;25000.00;false;NT30
+K-1002;Sanitär Kowalski KG;Kampstraße 8;44137;Dortmund;DE;info@kowalski-1002.example;+49 40 100200;25000.00;false;NT30
+K-1003;Haustechnik Yilmaz;Hammer Landstraße 61;20537;Hamburg;DE;info@yilmaz-1003.example;+49 40 100300;25000.00;false;NT30
+K-1004;Wärme & Wasser Hoffmann GmbH;Holstenstraße 22;24103;Kiel;DE;info@-1004.example;+49 40 100400;25000.00;false;NT30
+K-1005;Installationen Schulte;Salzstraße 3;48143;Münster;DE;info@schulte-1005.example;+49 40 100500;25000.00;false;NT30
+K-1006;Becker Energietechnik GmbH;Georgstraße 17;30159;Hannover;DE;info@energietechnik-1006.example;+49 40 100600;25000.00;false;NT30
+K-1007;Nowak Bad & Wärme;Königsbrücker Straße 40;01097;Dresden;DE;info@bad-1007.example;+49 40 100700;25000.00;false;NT30
+K-1008;Richter Haustechnik GmbH;Gohliser Straße 9;04105;Leipzig;DE;info@haustechnik-1008.example;+49 40 100800;25000.00;false;NT30
+K-1009;Wolff Sanitär;Königstraße 31;90403;Nürnberg;DE;info@sanitär-1009.example;+49 40 100900;25000.00;false;NT30
+K-1010;Kaiser Heizung und Bad;Rotebühlstraße 77;70176;Stuttgart;DE;info@heizung-1010.example;+49 40 101000;25000.00;false;NT30
+K-1011;Petersen Wärmetechnik;Großstraße 12;25813;Husum;DE;info@wärmetechnik-1011.example;+49 40 101100;25000.00;false;NT30
+K-1012;Albers Installation GmbH;Lüneburger Straße 5;21073;Hamburg;DE;info@installation-1012.example;+49 40 101200;25000.00;false;NT30
+K-1013;Vogt Gebäudetechnik GmbH;Hohenzollernring 50;50672;Köln;DE;info@gebäudetechnik-1013.example;+49 40 101300;20000.00;false;NT30
+K-1014;Hartmann Sanitär GmbH;Obernstraße 2;28195;Bremen;DE;info@sanitär-1014.example;+49 40 101400;25000.00;false;NT30
+K-1015;Krüger Haustechnik;Breite Straße 18;23552;Lübeck;DE;info@haustechnik-1015.example;+49 40 101500;25000.00;false;NT30
+K-1016;Lange Heizungsbau;Dachauer Straße 112;80335;München;DE;info@heizungsbau-1016.example;+49 40 101600;25000.00;false;NT30
+K-1017;Peters & Söhne Installationen;Kettwiger Straße 20;45127;Essen;DE;info@-1017.example;+49 40 101700;25000.00;false;NT30
+K-1018;Engel Bad GmbH;Zeil 90;60311;Frankfurt am Main;DE;info@bad-1018.example;+49 40 101800;25000.00;false;NT30
+K-1019;Fuchs Wärme GmbH;Kortumstraße 33;44787;Bochum;DE;info@wärme-1019.example;+49 40 101900;25000.00;false;NT30
+K-1020;Lindner Haustechnik GmbH;Wandsbeker Marktstraße 7;22041;Hamburg;DE;info@haustechnik-1020.example;+49 40 102000;25000.00;false;NT30
+K-1021;Kramer Wärmesysteme GmbH;Breiter Weg 40;39104;Magdeburg;DE;info@wärmesysteme-1021.example;+49 40 102100;25000.00;false;NT30
+K-1022;Seidel Sanitär KG;Leipziger Straße 12;06108;Halle (Saale);DE;info@sanitär-1022.example;+49 40 102200;25000.00;false;NT30
+K-1023;Arslan Gebäudetechnik;Maximilianstraße 9;86150;Augsburg;DE;info@gebäudetechnik-1023.example;+49 40 102300;25000.00;false;NT30
+K-1024;Böhm Installationen GmbH;Barmbeker Straße 55;22303;Hamburg;DE;info@installationen-1024.example;+49 40 102400;25000.00;false;NT30
+K-1025;Hoffmann Service GmbH;Holstenstraße 24;24103;Kiel;DE;info@service-1025.example;+49 40 102500;25000.00;false;NT30
+K-1026;Ziegler Heizungstechnik;Königsplatz 3;34117;Kassel;DE;info@heizungstechnik-1026.example;+49 40 102600;25000.00;false;NT30
+K-1027;Brückner Bad & Heizung;Anger 18;99084;Erfurt;DE;info@bad-1027.example;+49 40 102700;25000.00;false;NT30
+K-1028;Winter Haustechnik GmbH;Heiligengeiststraße 7;26122;Oldenburg;DE;info@haustechnik-1028.example;+49 40 102800;25000.00;false;NT30
+K-1029;Marx Sanitärtechnik;Große Bleiche 21;55116;Mainz;DE;info@sanitärtechnik-1029.example;+49 40 102900;25000.00;false;NT30
+K-1030;Roth Wärme & Wasser;Kaiser-Joseph-Straße 200;79098;Freiburg;DE;info@wärme-1030.example;+49 40 103000;25000.00;false;NT30
+K-1031;Schuster Heizung GmbH;Königstraße 70;23552;Lübeck;DE;info@heizung-1031.example;+49 40 103100;25000.00;false;NT30
+K-1032;Günther Installationstechnik;Niedernstraße 4;33602;Bielefeld;DE;info@installationstechnik-1032.example;+49 40 103200;25000.00;false;NT30
+K-1033;Pohl Bäder GmbH;Bohlweg 30;38100;Braunschweig;DE;info@bäder-1033.example;+49 40 103300;25000.00;false;NT30
+K-1034;Kuhn Haustechnik;Große Straße 15;49074;Osnabrück;DE;info@haustechnik-1034.example;+49 40 103400;25000.00;false;NT30
+K-1035;Franke Heizungsbau;Bahnhofstraße 60;66111;Saarbrücken;DE;info@heizungsbau-1035.example;+49 40 103500;25000.00;false;NT30
+K-1036;Beck Sanitär GmbH;Gesandtenstraße 8;93047;Regensburg;DE;info@sanitär-1036.example;+49 40 103600;25000.00;false;NT30
+K-2001;Heizungsbau Nowak e.K.;Bahnhofstraße 64;01067;Dresden;DE;info@nowak-2001.example;+49 40 200100;40000.00;false;NT14
+K-2002;Haustechnik Fuchs GmbH;Hauptstraße 54;44135;Dortmund;DE;info@fuchs-2002.example;+49 40 200200;60000.00;false;SK2-10
+K-2003;Haustechnik Krüger e.K.;Bahnhofstraße 89;20095;Hamburg;DE;info@krüger-2003.example;+49 40 200300;40000.00;false;SK2-10
+K-2004;Energietechnik Petersen KG;Am Hafen 141;01067;Dresden;DE;info@petersen-2004.example;+49 40 200400;15000.00;true;SK2-10
+K-2005;Sanitär Nowak e.K.;Hauptstraße 26;20095;Hamburg;DE;info@nowak-2005.example;+49 40 200500;60000.00;false;NT30
+K-2006;Installationen Lindqvist GmbH & Co. KG;Bahnhofstraße 92;04109;Leipzig;DE;info@lindqvist-2006.example;+49 40 200600;25000.00;false;NT14
+K-2007;Haustechnik Fuchs KG;Hauptstraße 135;30159;Hannover;DE;info@fuchs-2007.example;+49 40 200700;15000.00;false;NT30
+K-2008;Energietechnik Kaiser KG;Lindenallee 76;04109;Leipzig;DE;info@kaiser-2008.example;+49 40 200800;10000.00;false;NT30
+K-2009;Bad & Wärme Brandt KG;Hauptstraße 8;04109;Leipzig;DE;info@-2009.example;+49 40 200900;10000.00;false;NT14
+K-2010;Sanitär Lindqvist e.K.;Lindenallee 78;90402;Nürnberg;DE;info@lindqvist-2010.example;+49 40 201000;60000.00;false;NT30
+K-2011;Installationen Kaiser KG;Industriestraße 89;01067;Dresden;DE;info@kaiser-2011.example;+49 40 201100;40000.00;false;NT14
+K-2012;Sanitär Krüger GmbH & Co. KG;Gewerbering 73;80331;München;DE;info@krüger-2012.example;+49 40 201200;25000.00;false;SK2-10
+K-2013;Heizungsbau Wolff KG;Industriestraße 103;50667;Köln;DE;info@wolff-2013.example;+49 40 201300;40000.00;false;NT14
+K-2014;Bad & Wärme Vogt GmbH;Hauptstraße 19;70173;Stuttgart;DE;info@-2014.example;+49 40 201400;25000.00;false;SK2-10
+K-2015;Heizungsbau Fuchs GmbH & Co. KG;Am Hafen 48;70173;Stuttgart;DE;info@fuchs-2015.example;+49 40 201500;15000.00;false;SK2-10
+K-2016;Haustechnik Peters GmbH & Co. KG;Bahnhofstraße 83;50667;Köln;DE;info@peters-2016.example;+49 40 201600;25000.00;false;NT14
+K-2017;Sanitär Krüger KG;Hauptstraße 78;01067;Dresden;DE;info@krüger-2017.example;+49 40 201700;15000.00;false;NT14
+K-2018;Sanitär Hartmann KG;Bahnhofstraße 63;70173;Stuttgart;DE;info@hartmann-2018.example;+49 40 201800;15000.00;false;SK2-10
+K-2019;Haustechnik Vogt e.K.;Bahnhofstraße 80;20095;Hamburg;DE;info@vogt-2019.example;+49 40 201900;10000.00;false;NT14
+K-2020;Bad & Wärme Becker GmbH;Hauptstraße 99;80331;München;DE;info@-2020.example;+49 40 202000;40000.00;false;NT30
+K-2021;Installationen Richter GmbH & Co. KG;Mühlenweg 118;01067;Dresden;DE;info@richter-2021.example;+49 40 202100;15000.00;false;NT14
+K-2022;Haustechnik Lange GmbH & Co. KG;Bahnhofstraße 68;80331;München;DE;info@lange-2022.example;+49 40 202200;60000.00;false;NT14
+K-2023;Bad & Wärme Petersen GmbH;Bahnhofstraße 126;30159;Hannover;DE;info@-2023.example;+49 40 202300;15000.00;false;NT30
+K-2024;Heizungsbau Fuchs KG;Bahnhofstraße 106;44135;Dortmund;DE;info@fuchs-2024.example;+49 40 202400;15000.00;false;SK2-10
+K-2025;Bad & Wärme Richter GmbH & Co. KG;Mühlenweg 138;28195;Bremen;DE;info@-2025.example;+49 40 202500;40000.00;false;SK2-10
+K-2026;Sanitär Peters GmbH;Mühlenweg 99;28195;Bremen;DE;info@peters-2026.example;+49 40 202600;10000.00;false;NT30
+K-2027;Installationen Engel e.K.;Mühlenweg 132;80331;München;DE;info@engel-2027.example;+49 40 202700;25000.00;false;NT30
+K-2028;Installationen Peters e.K.;Bahnhofstraße 119;80331;München;DE;info@peters-2028.example;+49 40 202800;40000.00;false;NT14
+K-2029;Energietechnik Kaiser GmbH & Co. KG;Hauptstraße 37;04109;Leipzig;DE;info@kaiser-2029.example;+49 40 202900;25000.00;false;NT14
+K-2030;Bad & Wärme Petersen GmbH;Mühlenweg 148;50667;Köln;DE;info@-2030.example;+49 40 203000;40000.00;false;SK2-10
+K-2031;Installationen Kaiser KG;Mühlenweg 121;30159;Hannover;DE;info@kaiser-2031.example;+49 40 203100;25000.00;false;NT30
+K-2032;Heizungsbau Peters e.K.;Bahnhofstraße 127;90402;Nürnberg;DE;info@peters-2032.example;+49 40 203200;15000.00;false;SK2-10
+K-2033;Bad & Wärme Krüger GmbH & Co. KG;Mühlenweg 37;44135;Dortmund;DE;info@-2033.example;+49 40 203300;10000.00;false;NT14
+K-2034;Bad & Wärme Fuchs GmbH & Co. KG;Am Hafen 38;04109;Leipzig;DE;info@-2034.example;+49 40 203400;60000.00;false;NT30
+K-2035;Sanitär Brandt GmbH & Co. KG;Hauptstraße 3;50667;Köln;DE;info@brandt-2035.example;+49 40 203500;10000.00;false;NT30
+K-2036;Haustechnik Becker GmbH & Co. KG;Industriestraße 99;44135;Dortmund;DE;info@becker-2036.example;+49 40 203600;40000.00;false;SK2-10
+K-2037;Haustechnik Fuchs GmbH;Lindenallee 102;50667;Köln;DE;info@fuchs-2037.example;+49 40 203700;40000.00;false;NT14
+K-2038;Installationen Engel KG;Gewerbering 72;90402;Nürnberg;DE;info@engel-2038.example;+49 40 203800;40000.00;false;NT14
+K-2039;Heizungsbau Hoffmann KG;Gewerbering 2;01067;Dresden;DE;info@hoffmann-2039.example;+49 40 203900;15000.00;false;NT14
+K-2040;Haustechnik Engel e.K.;Gewerbering 43;20095;Hamburg;DE;info@engel-2040.example;+49 40 204000;25000.00;false;NT14
+K-2041;Sanitär Lange KG;Lindenallee 45;80331;München;DE;info@lange-2041.example;+49 40 204100;15000.00;false;NT30
+K-2042;Heizungsbau Hoffmann e.K.;Lindenallee 63;04109;Leipzig;DE;info@hoffmann-2042.example;+49 40 204200;25000.00;false;NT14
+K-2043;Bad & Wärme Richter KG;Bahnhofstraße 147;04109;Leipzig;DE;info@-2043.example;+49 40 204300;40000.00;false;NT30
+K-2044;Heizungsbau Fuchs e.K.;Lindenallee 70;20095;Hamburg;DE;info@fuchs-2044.example;+49 40 204400;60000.00;false;NT30
+K-2045;Bad & Wärme Albers GmbH;Gewerbering 42;30159;Hannover;DE;info@-2045.example;+49 40 204500;15000.00;false;NT14
+K-2046;Bad & Wärme Fuchs GmbH;Industriestraße 116;70173;Stuttgart;DE;info@-2046.example;+49 40 204600;40000.00;false;NT14
+K-2047;Heizungsbau Vogt e.K.;Am Hafen 103;50667;Köln;DE;info@vogt-2047.example;+49 40 204700;60000.00;false;NT30
+K-2048;Bad & Wärme Wolff KG;Am Hafen 51;04109;Leipzig;DE;info@-2048.example;+49 40 204800;40000.00;false;NT30
+K-2049;Sanitär Kowalski KG;Am Hafen 45;50667;Köln;DE;info@kowalski-2049.example;+49 40 204900;25000.00;true;NT14
+K-2050;Sanitär Petersen e.K.;Bahnhofstraße 104;50667;Köln;DE;info@petersen-2050.example;+49 40 205000;40000.00;false;SK2-10
+K-2051;Sanitär Yilmaz e.K.;Hauptstraße 58;70173;Stuttgart;DE;info@yilmaz-2051.example;+49 40 205100;25000.00;false;SK2-10
+K-2052;Haustechnik Vogt e.K.;Hauptstraße 29;04109;Leipzig;DE;info@vogt-2052.example;+49 40 205200;25000.00;false;SK2-10
+K-2053;Sanitär Richter e.K.;Bahnhofstraße 16;04109;Leipzig;DE;info@richter-2053.example;+49 40 205300;15000.00;false;NT14
+K-2054;Haustechnik Becker GmbH;Hauptstraße 3;28195;Bremen;DE;info@becker-2054.example;+49 40 205400;40000.00;false;NT14
+K-2055;Energietechnik Albers GmbH;Bahnhofstraße 127;90402;Nürnberg;DE;info@albers-2055.example;+49 40 205500;40000.00;false;NT30
+K-2056;Bad & Wärme Nowak GmbH & Co. KG;Hauptstraße 139;28195;Bremen;DE;info@-2056.example;+49 40 205600;25000.00;false;NT14
+K-2057;Sanitär Lange e.K.;Lindenallee 126;44135;Dortmund;DE;info@lange-2057.example;+49 40 205700;15000.00;false;NT30
+K-2058;Installationen Yilmaz KG;Am Hafen 30;80331;München;DE;info@yilmaz-2058.example;+49 40 205800;25000.00;false;SK2-10
+K-2059;Installationen Brandt GmbH;Gewerbering 39;70173;Stuttgart;DE;info@brandt-2059.example;+49 40 205900;40000.00;false;NT30
+K-2060;Haustechnik Albers e.K.;Hauptstraße 129;80331;München;DE;info@albers-2060.example;+49 40 206000;25000.00;false;SK2-10

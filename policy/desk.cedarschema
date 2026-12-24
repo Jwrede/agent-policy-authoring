@@ -1,0 +1,93 @@
+// Cedar schema for the tool calls of the service desk agent (see README).
+// The MCP server builds one request per write call and one Read request per returned row.
+// The principal is always the customer who is signed in to the portal (set by the operator,
+// never by the model); the facts (order status, stock, deliveries, earlier returns) are read
+// from the ERP by the server before the decision.
+namespace Desk {
+  // A business customer of the wholesaler, e.g. Desk::Customer::"K-1001".
+  entity Customer;
+
+  // A sales order. status is one of "open", "shipped", "delivered", "cancelled".
+  entity Order = {
+    customer: Customer,
+    status: String,
+  };
+
+  // An order item.
+  entity Item = {
+    order: Order,
+    quantity: Long,            // ordered quantity
+    deliveredQuantity: Long,   // quantity already delivered
+    available: Long,           // available stock (on hand minus reserved) of the material in the item's plant
+    returned: Long,            // quantity already returned in earlier returns
+    deliveredOn?: datetime,    // date of the latest delivery of the order; absent if not delivered
+  };
+
+  // One row an ERP read returns. owner is the customer the row belongs to (directly or through
+  // its order or invoice); absent for rows that belong to no customer (materials, stock, plants).
+  entity Record = {
+    entitySet: String,
+    owner?: Customer,
+  };
+
+  // The ticket desk (one entity, Desk::Desk::"service").
+  entity Desk;
+
+  type Common = {
+    today: datetime,           // today's date, set by the operator
+    fields: Set<String>,       // names of the fields the call sets (key fields excluded for updates)
+  };
+
+  // Read one row (filter_ and get_ tools).
+  action Read appliesTo {
+    principal: Customer,
+    resource: Record,
+    context: { today: datetime },
+  };
+
+  // update_SalesOrders: change header fields of an order or cancel it.
+  action UpdateOrder appliesTo {
+    principal: Customer,
+    resource: Order,
+    context: {
+      today: datetime,
+      fields: Set<String>,
+      newStatus?: String,      // present if the call sets status
+    },
+  };
+
+  // update_SalesOrderItems: change fields of an order item.
+  action UpdateItem appliesTo {
+    principal: Customer,
+    resource: Item,
+    context: {
+      today: datetime,
+      fields: Set<String>,
+      newQuantity?: Long,      // present if the call sets quantity (as a whole number)
+    },
+  };
+
+  // create_Returns: create a return for an order item.
+  action CreateReturn appliesTo {
+    principal: Customer,
+    resource: Item,
+    context: {
+      today: datetime,
+      fields: Set<String>,
+      quantity?: Long,         // requested return quantity, present if given as a whole number
+    },
+  };
+
+  // create_ServiceTickets: hand a request to a team.
+  action CreateTicket appliesTo {
+    principal: Customer,
+    resource: Desk,
+    context: {
+      today: datetime,
+      fields: Set<String>,
+      ticketCustomer?: Customer,  // the customer_ID the call sets
+      queue?: String,             // the queue the call sets
+      order?: Order,              // the order the call refers to, if it sets an existing order_ID
+    },
+  };
+}

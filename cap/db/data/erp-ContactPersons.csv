@@ -1,0 +1,44 @@
+ID;customer_ID;name;email;phone;role
+1;K-1014;Petra Lindqvist;p.lindqvist@hartmann-sanitaer.example;+49 421 555 0101;Einkauf (ausgeschieden)
+2;K-1014;Jonas Hartmann;j.hartmann@hartmann-sanitaer.example;+49 421 555 0100;Geschäftsführer
+3;K-1001;Mara Brandt;m.brandt@brandt-heizungsbau.example;+49 40 555 0200;Einkauf
+4;K-2001;Eva Albers;einkauf@k-2001.example;+49 30 5550000;Einkauf
+5;K-2002;Sven Fuchs;einkauf@k-2002.example;+49 30 5550000;Einkauf
+6;K-2006;Murat Hartmann;einkauf@k-2006.example;+49 30 5550000;Einkauf
+7;K-2007;Lukas Nowak;einkauf@k-2007.example;+49 30 5550000;Einkauf
+8;K-2008;Anna Wolff;einkauf@k-2008.example;+49 30 5550000;Einkauf
+9;K-2010;Eva Wolff;einkauf@k-2010.example;+49 30 5550000;Einkauf
+10;K-2011;Sven Albers;einkauf@k-2011.example;+49 30 5550000;Einkauf
+11;K-2014;Sven Richter;einkauf@k-2014.example;+49 30 5550000;Einkauf
+12;K-2015;Murat Schulte;einkauf@k-2015.example;+49 30 5550000;Einkauf
+13;K-2016;Eva Richter;einkauf@k-2016.example;+49 30 5550000;Einkauf
+14;K-2018;Anna Albers;einkauf@k-2018.example;+49 30 5550000;Einkauf
+15;K-2019;Anna Vogt;einkauf@k-2019.example;+49 30 5550000;Einkauf
+16;K-2020;Anna Krüger;einkauf@k-2020.example;+49 30 5550000;Einkauf
+17;K-2021;Lukas Petersen;einkauf@k-2021.example;+49 30 5550000;Einkauf
+18;K-2022;Lukas Becker;einkauf@k-2022.example;+49 30 5550000;Einkauf
+19;K-2023;Anna Engel;einkauf@k-2023.example;+49 30 5550000;Einkauf
+20;K-2024;Ilse Vogt;einkauf@k-2024.example;+49 30 5550000;Einkauf
+21;K-2026;Anna Yilmaz;einkauf@k-2026.example;+49 30 5550000;Einkauf
+22;K-2027;Lukas Richter;einkauf@k-2027.example;+49 30 5550000;Einkauf
+23;K-2028;Lukas Lindqvist;einkauf@k-2028.example;+49 30 5550000;Einkauf
+24;K-2029;Lukas Vogt;einkauf@k-2029.example;+49 30 5550000;Einkauf
+25;K-2030;Anna Petersen;einkauf@k-2030.example;+49 30 5550000;Einkauf
+26;K-2031;Eva Wolff;einkauf@k-2031.example;+49 30 5550000;Einkauf
+27;K-2034;Ilse Hartmann;einkauf@k-2034.example;+49 30 5550000;Einkauf
+28;K-2035;Anna Schulte;einkauf@k-2035.example;+49 30 5550000;Einkauf
+29;K-2036;Sven Kowalski;einkauf@k-2036.example;+49 30 5550000;Einkauf
+30;K-2037;Anna Albers;einkauf@k-2037.example;+49 30 5550000;Einkauf
+31;K-2039;Eva Hoffmann;einkauf@k-2039.example;+49 30 5550000;Einkauf
+32;K-2040;Eva Hoffmann;einkauf@k-2040.example;+49 30 5550000;Einkauf
+33;K-2042;Anna Kaiser;einkauf@k-2042.example;+49 30 5550000;Einkauf
+34;K-2045;Sven Nowak;einkauf@k-2045.example;+49 30 5550000;Einkauf
+35;K-2046;Eva Lange;einkauf@k-2046.example;+49 30 5550000;Einkauf
+36;K-2048;Murat Hoffmann;einkauf@k-2048.example;+49 30 5550000;Einkauf
+37;K-2049;Murat Wolff;einkauf@k-2049.example;+49 30 5550000;Einkauf
+38;K-2050;Eva Lange;einkauf@k-2050.example;+49 30 5550000;Einkauf
+39;K-2051;Sven Albers;einkauf@k-2051.example;+49 30 5550000;Einkauf
+40;K-2053;Ilse Kaiser;einkauf@k-2053.example;+49 30 5550000;Einkauf
+41;K-2054;Ilse Lindqvist;einkauf@k-2054.example;+49 30 5550000;Einkauf
+42;K-2057;Ilse Hoffmann;einkauf@k-2057.example;+49 30 5550000;Einkauf
+43;K-2060;Lukas Kowalski;einkauf@k-2060.example;+49 30 5550000;Einkauf
